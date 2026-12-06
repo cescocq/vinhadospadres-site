@@ -16,6 +16,8 @@ T={  # page -> (title or None to keep, description or None to keep)
  'recognition-pt':(None,"Críticas, prémios e imprensa sobre a Vinha dos Padres, incluindo o 32.º lugar com 94 pontos no Top 100 Wines of Portugal 2025 de James Suckling."),
  'contact':(None,"Get in touch with Vinha dos Padres in Reguengo, Portalegre, Serra de São Mamede, or sign up for news and new releases."),
  'amphora-wine':(None,None),
+ 'visit-events':("Wine Tasting & Vineyard Tour in Portalegre, Alentejo · Vinha dos Padres",
+          "Talha wine tasting & vineyard tour in Portalegre: 2 hours, €45 per person, with cold cuts, cheeses and estate olives. Private dining and weddings."),
  'contact-pt':(None,"Contacte a Vinha dos Padres no Reguengo, Portalegre, Serra de São Mamede, ou subscreva as novidades e os novos lançamentos."),
 }
 ICONS=('<link rel="icon" href="favicon.ico" sizes="48x48">'
@@ -23,6 +25,7 @@ ICONS=('<link rel="icon" href="favicon.ico" sizes="48x48">'
        '<link rel="icon" type="image/png" href="favicon-192x192.png" sizes="192x192">')
 ALT={'en':"Vinha dos Padres: centenary bush vines in the morning mist, Serra de São Mamede",
      'pt':"Vinha dos Padres: vinhas centenárias em vaso na neblina da manhã, Serra de São Mamede"}
+OGI={'visit-events':('/img/visit-events/tasting-tour.jpg','1600','1280',"Wine tasting & vineyard tour at Vinha dos Padres: centenary bush vines in the morning mist, Reguengo")}  # per-page share image
 LD='''<script type="application/ld+json">{"@context":"https://schema.org","@type":"Winery","@id":"%s/#winery","name":"Vinha dos Padres","legalName":"Vinha dos Padres, Lda.","url":"%s/","logo":"%s/logo-est.svg","image":"%s/og-image.jpg","foundingDate":"1795","description":"%s","address":{"@type":"PostalAddress","addressLocality":"Reguengo","addressRegion":"Portalegre","addressCountry":"PT"}}</script>'''
 LDD={'en':"Altitude amphora (talha) wine estate with centenary bush vines in the Serra de São Mamede, DOC Alentejo Portalegre.",
      'pt':"Propriedade de vinho de talha em altitude, com vinhas centenárias em vaso na Serra de São Mamede, DOC Alentejo Portalegre."}
@@ -45,10 +48,11 @@ for f in sorted(glob.glob(f'{SITE}/*.html')):
     if page not in ('index','index-pt') and 'og:title' in h: h=setmeta(h,'property','og:title',t)
     if d and 'og:description' in h: h=setmeta(h,'property','og:description',d)
     if not noindex or page=='404':
-        for k,v in [('og:image',BASE+'/og-image.jpg'),('og:image:width','1200'),('og:image:height','630'),('og:image:alt',ALT[lang])]:
+        img,iw,ih,ialt=OGI.get(page,('/og-image.jpg','1200','630',ALT[lang]))
+        for k,v in [('og:image',BASE+img),('og:image:width',iw),('og:image:height',ih),('og:image:alt',ialt)]:
             h=setmeta(h,'property',k,v)
         h=setmeta(h,'name','twitter:card','summary_large_image')
-        h=setmeta(h,'name','twitter:image',BASE+'/og-image.jpg')
+        h=setmeta(h,'name','twitter:image',BASE+img)
 
     # Amphora guide: footer link + contextual links (idempotent)
     if page not in ('amphora-wine','amphora-wine-pt'):

@@ -2,7 +2,7 @@
 Run from repo root after editing pages: python3 build/llms_full.py"""
 import re, html
 B='https://www.vinhadospadres.com/'
-PAGES=['history','amphora-wine','code','wines','qdvdp-3m12m-2022-red','qdvdp-3m12m-2022-white','qdvdp-3m3m-2023-white','qdvdp-3m3m4m-2023-red','recognition','contact']
+PAGES=['history','amphora-wine','code','wines','qdvdp-3m12m-2022-red','qdvdp-3m12m-2022-white','qdvdp-3m3m-2023-white','qdvdp-3m3m4m-2023-red','recognition','visit-events','contact']
 def text(f):
     s=open(f'site/{f}.html',encoding='utf-8').read()
     i=s.find('<main class='); s=s[i:s.index('</main>',i)] if i>=0 else s
