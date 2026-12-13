@@ -470,7 +470,7 @@ if(localStorage.getItem('vdpBleed')!=='0'&&matchMedia('(max-width:699px)').match
 const B=140,fix=()=>{if(Math.abs(scrollY-B)>0.5)scrollTo(0,B)};addEventListener('load',()=>{fix();setTimeout(fix,300);setTimeout(fix,1200)});addEventListener('scroll',fix,{passive:true});addEventListener('resize',()=>setTimeout(fix,50));}}catch(e){}})();</script>
 <style id="bleedcss">html.bleed{--bl:140px}html.bleed body{padding-top:var(--bl);box-sizing:content-box}html.bleed #app{overflow:visible;clip-path:inset(calc(-1 * var(--bl)) 0 0 0)}html.bleed #map{overflow:visible}</style>
 <style id="xseccss">#terrLbl .lbl.vdpl{transform:translate(-50%,-6px);display:flex;flex-direction:column;align-items:center;gap:2px}#terrLbl .lbl.vdpl::before{display:none}#terrLbl .vdpl .lg{display:block;width:140px}#terrLbl .vdpl .lg svg{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.55))}#terrLbl .vdpl .est{font-size:10px;margin:1px 0 0}#terrLbl .vdpl .rng{font-size:13px;white-space:nowrap;color:#231F20;text-shadow:0 0 4px var(--halo,#E6DED0),0 0 8px var(--halo,#E6DED0)}#terrLbl .vdpl .dt{width:11px;height:11px;border-radius:50%;background:var(--gold,#C76653);border:2px solid #231F20;margin-bottom:4px}#xsec{display:none;flex-direction:column;position:absolute;right:22px;bottom:22px;box-sizing:border-box;z-index:3;background:rgba(237,231,220,.94);border:1px solid rgba(35,31,32,.12);border-radius:16px;box-shadow:0 10px 30px rgba(35,31,32,.10);padding:12px 16px 10px;pointer-events:auto;font-family:var(--serif,'Arno Pro',Georgia,serif);font-style:italic;color:#231F20}
-body:not(.sheet) #axo.terr.on #xsec.on{display:flex}#xsec svg{margin:auto 0}
+body:not(.sheet) #axo.terr.on #xsec.on{display:flex}#xsecm{margin:14px 0 6px;font-style:italic}#xsecm .xh b{font-size:19px}#xsecm svg{display:block;overflow:visible;max-width:100%}#xsec svg{margin:auto 0}
 #xsec .xh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 2px 0}#xsec .xh b{font-size:19px}#xsec .xh span{font-size:12px}
 #xsec .xh b{font-size:15px}#xsec .xh span{color:rgba(35,31,32,.55);font-size:12.5px}
 #xsec svg{display:block;overflow:visible}
@@ -1607,7 +1607,7 @@ function bindPropWines(root,pr){
     b.onclick=ev=>tapGate('pw:'+w.id,ev,e=>{ wineHover3D(w,true); const r=b.getBoundingClientRect(); showTip({clientX:r.left,clientY:r.bottom+8},tip); },()=>{ hideTip(); wineHover3D(w,false); propWines=false; openWine=w.id; wineAccent(); exitAxo('vdp'); }); });
 }
 function axoUI(){
-  if(TERR){ terrUI(); return; }
+  if(TERR){ terrUI(); drawXsec(); return; }
   if(!P3) return;
   const pr=P3.prop, sel=P3.sel?PARCEL[P3.sel]:null;
   axo.querySelector('.back span').textContent=t('back');
@@ -1774,11 +1774,15 @@ const XS_TXT={en:{title:'Cross-section',route:'Portalegre · Vinha dos Padres ·
 var XS_LASTH=0; function xsecH(){ return XS_LASTH||(XSEC_V==='b'?330:270); }
 function drawXsec(){
   const box=document.getElementById('xsec'); if(!box||typeof XSEC==='undefined') return;
-  if(isSheet||!TERR){ box.classList.remove('on'); return; }
-  const L=XS_TXT[lang==='pt'?'pt':'en'], X=XSEC, side=axo.querySelector('.side');
-  const cw=side?side.offsetWidth:470; box.style.width=cw+'px';
+  const xm0=document.getElementById('xsecm');
+  if(!TERR){ box.classList.remove('on'); if(xm0) xm0.remove(); return; }
+  if(!isSheet&&xm0) xm0.remove();
+  let tgt=box;
+  if(isSheet){ box.classList.remove('on'); const st=axo.querySelector('.side .tstats'); if(!st) return; tgt=xm0||document.createElement('div'); tgt.id='xsecm'; if(st.nextSibling!==tgt) st.after(tgt); }
+  const L=XS_TXT[lang==='pt'?'pt':'en'], X=XSEC, side=isSheet?null:axo.querySelector('.side');
+  const cw=isSheet?tgt.parentNode.clientWidth+32-2*parseFloat(getComputedStyle(tgt.parentNode).paddingLeft||0):(side?side.offsetWidth:470); if(!isSheet) box.style.width=cw+'px';
   const mL=40,mR=6,mT=52,mB=20, pw=cw-32-mL-mR, legendH=0, headH=26, footH=0;
-  const B=XSEC_V==='b', band=150, zTop=1060, zBot=B?0:Math.min(...X.prof.map(p=>p[1]))-band, EXG=4;
+  const B=XSEC_V==='b', band=150, zTop=1060, zBot=B?0:Math.min(...X.prof.map(p=>p[1]))-band, EXG=isSheet?6:4;
   const fixedH=24+headH+legendH+mT+mB+footH; let ph=Math.round(EXG*(zTop-zBot)*pw/(X.total*1000));
   if(side){ side.style.maxHeight='none'; const st=side.getBoundingClientRect().top-axo.getBoundingClientRect().top, avail=H-st-side.scrollHeight-22-14-fixedH; ph=Math.max(64,Math.min(ph,Math.floor(avail))); }
   if(side){ const st=side.getBoundingClientRect().top-axo.getBoundingClientRect().top, sh=Math.min(side.scrollHeight,H-st-22-14-fixedH-64); ph=Math.max(ph,Math.min(Math.round(6*(zTop-zBot)*pw/(X.total*1000)),Math.floor(H-st-sh-14-22-fixedH))); }
@@ -1807,11 +1811,11 @@ function drawXsec(){
   g+=`<text x="${mL}" y="${mT+ph+16}" font-size="11" fill="rgba(35,31,32,.55)" dx="-${mL-4}">${''}</text>`;
   const defs=`<defs><pattern id="xsDeep" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#DDD5C7"/><line x1="0" y1="0" x2="0" y2="7" stroke="rgba(35,31,32,.10)" stroke-width="1"/></pattern></defs>`;
   const units=['portalegre','silurian','ordovician','devonian','None'];
-  box.innerHTML=`<div class="xh"><b>${L.title}</b></div>
+  tgt.innerHTML=`<div class="xh"><b>${L.title}</b></div>
    <svg width="${cw-32}" height="${ph+mT+mB}" viewBox="0 0 ${cw-32} ${ph+mT+mB}">${defs}${g}</svg>
    `;
   if(side){ const top=side.getBoundingClientRect().top-axo.getBoundingClientRect().top; side.style.maxHeight=Math.max(160,H-top-ch-22-14)+'px'; box.style.top=(top+side.offsetHeight+14)+'px'; box.style.bottom='22px'; box.style.height='auto'; }
-  box.classList.add('on');
+  if(!isSheet) box.classList.add('on');
 }
 function terrFrame(){
   const box=new THREE.Box3().setFromObject(world), sph=box.getBoundingSphere(new THREE.Sphere());
@@ -1825,7 +1829,7 @@ function terrUI(){
   axo.querySelector('.help').textContent=t('help'); axo.querySelector('.grid-note').textContent=t('terrGrid',{e:ex});
   document.getElementById('relief').innerHTML=[1,2].map(v=>`<button class="cbtn" aria-pressed="${v===ex}" data-ex="${v}">×${v}</button>`).join('');
   document.getElementById('relief-tip').textContent=t('relief');
-  document.querySelectorAll('#relief [data-ex]').forEach(b=>b.onclick=async()=>{ ex=+b.dataset.ex; await buildTerroir(); terrUI(); world.scale.y=1; });
+  document.querySelectorAll('#relief [data-ex]').forEach(b=>b.onclick=async()=>{ ex=+b.dataset.ex; await buildTerroir(); terrUI(); drawXsec(); world.scale.y=1; });
   const pi=lang==='pt'?3:2;
   sideC.innerHTML=`<div class="p-h"><div><h2>${t('terrH')}</h2></div></div><p style="margin:6px 0 0;font-size:16px;line-height:1.5">${t('terrP')}</p>
   <div class="tstats two"><div><span>${t('terrVines')}</span><b>497–566 m</b></div><div><span>${t('terrSummit')}</span><b>1,025 m</b></div></div>
