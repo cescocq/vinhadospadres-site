@@ -231,8 +231,8 @@ Every label carries a code in months: 3M12M means 3 months on the skins in talha
 
 - Quinta da Vinha dos Padres 2022 red 3M12M — Robert Parker 94 · James Suckling 94 (#32 Top 100 Portugal 2025) · Wineanorak 94
 - Quinta da Vinha dos Padres 2022 white 3M12M — Wineanorak 95 · Robert Parker 94 · James Suckling 93
-- Quinta da Vinha dos Padres 2023 white 3M3M — Wineanorak 95 · Robert Parker 93 · Jancis Robinson 17
-- Quinta da Vinha dos Padres 2023 red 3M3M4M — Robert Parker 93
+- Quinta da Vinha dos Padres 2023 white 3M3M — Wineanorak 95 · Robert Parker 93 · Wine Enthusiast 94 · Jancis Robinson 17
+- Quinta da Vinha dos Padres 2023 red 3M3M4M — Robert Parker 93 · Wine Enthusiast 94
 
 Quinta da Vinha dos Padres 2022 red 3M12M, our first vintage, was ranked #32 with 94 points in James Suckling's Top 100 Wines of Portugal 2025: no amphora (talha) wine in Portugal scored or ranked higher. Taste them at the estate: wine tasting & vineyard tour →
 
@@ -387,6 +387,7 @@ wines › Quinta da Vinha dos Padres 2022 red 3M12M
 - 94/100 · Top 100 Portugal #32James Suckling
 - 94/100Wineanorak
 - 17/20Jancis Robinson
+- 17.5/20Grandes Escolhas
 - BronzeIWSC
 
 Bottles1,063
@@ -432,6 +433,7 @@ wines › Quinta da Vinha dos Padres 2022 white 3M12M
 - 95/100Wineanorak
 - 93/100James Suckling
 - 16.5/20Jancis Robinson
+- 17.5/20Grandes Escolhas
 
 Bottles1,113
 Alcohol12.0%
@@ -474,6 +476,7 @@ wines › Quinta da Vinha dos Padres 2023 white 3M3M
 
 - 95/100Wineanorak
 - 93/100Robert Parker
+- 94/100Wine Enthusiast
 - 17/20Jancis Robinson
 
 Bottles3,600
@@ -516,6 +519,7 @@ wines › Quinta da Vinha dos Padres 2023 red 3M3M4M
 2023 red 3M3M4M
 
 - 93/100Robert Parker
+- 94/100Wine Enthusiast
 
 Bottles1,090
 Alcohol12.5%
