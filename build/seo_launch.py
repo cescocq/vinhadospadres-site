@@ -4,16 +4,16 @@ import re, glob, html
 SITE='site'
 BASE='https://www.vinhadospadres.com'
 T={  # page -> (title or None to keep, description or None to keep)
- 'index':("Vinha dos Padres | Centenary Vines & Talha Wine, Serra de São Mamede",
+ 'index':("Vinha dos Padres · Amphora (Talha) Wine Estate in Portugal, Serra de São Mamede",
           "Altitude centenary bush vines in the Serra de São Mamede, made into wine in centenary amphoras. Click any property on the map to explore it in 3D."),
- 'index-pt':("Vinha dos Padres | Vinhas centenárias e vinho de talha, Serra de São Mamede",
+ 'index-pt':("Vinha dos Padres · Propriedade de Vinho de Talha em Portugal, Serra de São Mamede",
           "Vinhas velhas centenárias em altitude na Serra de São Mamede, vinificadas em talhas centenárias. Clique numa propriedade no mapa para a explorar em 3D."),
  'history':(None,"From the Jesuits' 1534 vow in Paris to an altitude talha wine estate in Reguengo, Portalegre: the history of Vinha dos Padres in the Serra de São Mamede."),
  'history-pt':(None,"Do voto jesuíta de 1534 em Paris a uma propriedade de vinho de talha em altitude no Reguengo, Portalegre: a história da Vinha dos Padres."),
  'code':(None,"How to read the code on every Vinha dos Padres label: months of skin maceration and ageing in centenary amphoras (talhas), plus ageing in other vessels."),
  'code-pt':(None,"Como ler o código de cada rótulo da Vinha dos Padres: meses de maceração e de estágio em talhas centenárias, e estágio adicional noutro recipiente."),
- 'recognition':(None,"Reviews, awards and press for Vinha dos Padres, including #32 with 94 points in James Suckling's Top 100 Wines of Portugal 2025."),
- 'recognition-pt':(None,"Críticas, prémios e imprensa sobre a Vinha dos Padres, incluindo o 32.º lugar com 94 pontos no Top 100 Wines of Portugal 2025 de James Suckling."),
+ 'recognition':("Recognition: James Suckling, Robert Parker, Jancis Robinson · Vinha dos Padres","Reviews, awards and press for Vinha dos Padres, including #32 with 94 points in James Suckling's Top 100 Wines of Portugal 2025."),
+ 'recognition-pt':("Distinções: James Suckling, Robert Parker, Jancis Robinson · Vinha dos Padres","Críticas, prémios e imprensa sobre a Vinha dos Padres, incluindo o 32.º lugar com 94 pontos no Top 100 Wines of Portugal 2025 de James Suckling."),
  'contact':(None,"Get in touch with Vinha dos Padres in Reguengo, Portalegre, Serra de São Mamede, or sign up for news and new releases."),
  'amphora-wine':(None,None),
  'visit-events':("Wine Tasting & Vineyard Tour in Portalegre, Alentejo · Vinha dos Padres",
@@ -28,7 +28,7 @@ ICONS=('<link rel="icon" href="favicon.ico" sizes="48x48">'
 ALT={'en':"Vinha dos Padres: centenary bush vines in the morning mist, Serra de São Mamede",
      'pt':"Vinha dos Padres: vinhas centenárias em vaso na neblina da manhã, Serra de São Mamede"}
 OGI={'visit-events':('/img/visit-events/tasting-tour.jpg','1600','1280',"Wine tasting & vineyard tour at Vinha dos Padres: centenary bush vines in the morning mist, Reguengo"),'visit-events-pt':('/img/visit-events/tasting-tour.jpg','1600','1280',"Prova de vinhos e visita às vinhas na Vinha dos Padres: vinhas centenárias em vaso na neblina da manhã, Reguengo")}  # per-page share image
-LD='''<script type="application/ld+json">{"@context":"https://schema.org","@type":"Winery","@id":"%s/#winery","name":"Vinha dos Padres","legalName":"Vinha dos Padres, Lda.","url":"%s/","logo":"%s/logo-est.svg","image":"%s/og-image.jpg","foundingDate":"1795","description":"%s","address":{"@type":"PostalAddress","addressLocality":"Reguengo","addressRegion":"Portalegre","addressCountry":"PT"}}</script>'''
+LD='''<script type="application/ld+json">{"@context":"https://schema.org","@type":"Winery","@id":"%s/#winery","name":"Vinha dos Padres","alternateName":["Quinta da Vinha dos Padres","Vinho dos Padres","Padres Wine"],"legalName":"Vinha dos Padres, Lda.","url":"%s/","logo":"%s/logo-est.svg","image":"%s/og-image.jpg","foundingDate":"1795","description":"%s","address":{"@type":"PostalAddress","addressLocality":"Reguengo","addressRegion":"Portalegre","addressCountry":"PT"}}</script>'''
 LDD={'en':"Altitude amphora (talha) wine estate with centenary bush vines in the Serra de São Mamede, DOC Alentejo Portalegre.",
      'pt':"Propriedade de vinho de talha em altitude, com vinhas centenárias em vaso na Serra de São Mamede, DOC Alentejo Portalegre."}
 def setmeta(h,attr,key,val):
@@ -74,3 +74,4 @@ for f in sorted(glob.glob(f'{SITE}/*.html')):
     open(f,'w',encoding='utf-8').write(h)
 print('done')
 import runpy as _rp, os; _rp.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)),'consent.py'))
+import runpy as _rp2, os as _os2; _rp2.run_path(_os2.path.join(_os2.path.dirname(_os2.path.abspath(__file__)),'alt_names.py'))
