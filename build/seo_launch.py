@@ -18,6 +18,8 @@ T={  # page -> (title or None to keep, description or None to keep)
  'amphora-wine':(None,None),
  'visit-events':("Wine Tasting & Vineyard Tour in Portalegre, Alentejo · Vinha dos Padres",
           "Talha wine tasting & vineyard tour in Portalegre: 2 hours, €45 per person, with cold cuts, cheeses and estate olives. Private dining and weddings."),
+ 'visit-events-pt':("Provas de Vinhos e Visita às Vinhas em Portalegre, Alentejo · Vinha dos Padres",
+          "Prova de vinhos de talha e visita às vinhas em Portalegre: 2 horas, 45 € por pessoa, com enchidos, queijos e azeitonas da propriedade. Refeições privadas e casamentos."),
  'contact-pt':(None,"Contacte a Vinha dos Padres no Reguengo, Portalegre, Serra de São Mamede, ou subscreva as novidades e os novos lançamentos."),
 }
 ICONS=('<link rel="icon" href="favicon.ico" sizes="48x48">'
@@ -25,7 +27,7 @@ ICONS=('<link rel="icon" href="favicon.ico" sizes="48x48">'
        '<link rel="icon" type="image/png" href="favicon-192x192.png" sizes="192x192">')
 ALT={'en':"Vinha dos Padres: centenary bush vines in the morning mist, Serra de São Mamede",
      'pt':"Vinha dos Padres: vinhas centenárias em vaso na neblina da manhã, Serra de São Mamede"}
-OGI={'visit-events':('/img/visit-events/tasting-tour.jpg','1600','1280',"Wine tasting & vineyard tour at Vinha dos Padres: centenary bush vines in the morning mist, Reguengo")}  # per-page share image
+OGI={'visit-events':('/img/visit-events/tasting-tour.jpg','1600','1280',"Wine tasting & vineyard tour at Vinha dos Padres: centenary bush vines in the morning mist, Reguengo"),'visit-events-pt':('/img/visit-events/tasting-tour.jpg','1600','1280',"Prova de vinhos e visita às vinhas na Vinha dos Padres: vinhas centenárias em vaso na neblina da manhã, Reguengo")}  # per-page share image
 LD='''<script type="application/ld+json">{"@context":"https://schema.org","@type":"Winery","@id":"%s/#winery","name":"Vinha dos Padres","legalName":"Vinha dos Padres, Lda.","url":"%s/","logo":"%s/logo-est.svg","image":"%s/og-image.jpg","foundingDate":"1795","description":"%s","address":{"@type":"PostalAddress","addressLocality":"Reguengo","addressRegion":"Portalegre","addressCountry":"PT"}}</script>'''
 LDD={'en':"Altitude amphora (talha) wine estate with centenary bush vines in the Serra de São Mamede, DOC Alentejo Portalegre.",
      'pt':"Propriedade de vinho de talha em altitude, com vinhas centenárias em vaso na Serra de São Mamede, DOC Alentejo Portalegre."}
